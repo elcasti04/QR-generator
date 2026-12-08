@@ -1,0 +1,425 @@
+
+/* ==============================
+   CONFIGURACIÓN GENERAL
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at center,
+    #0b1d38 0%,
+    #061226 60%,
+    #020817 100%
+  );
+  color: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#root {
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 30px 7%;
+}
+
+/* ==============================
+   TÍTULO
+============================== */
+
+h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+/* ==============================
+   PANELES PRINCIPALES
+============================== */
+
+.izquierda,
+.derecha {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 28px;
+  border: 1px solid rgba(70, 130, 210, 0.35);
+  border-radius: 22px;
+  background: rgba(7, 19, 38, 0.88);
+  box-shadow:
+    0 0 25px rgba(0, 80, 180, 0.12),
+    inset 0 0 20px rgba(20, 65, 120, 0.08);
+}
+
+.izquierda {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* overflow-y: auto;   */
+}
+
+.derecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+h2,
+h3 {
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+h3 {
+  align-self: flex-start;
+  font-size: 15px;
+}
+
+/* ==============================
+   SELECCIÓN DEL TIPO DE QR
+============================== */
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.buttons h2,
+.buttons p {
+  grid-column: 1 / -1;
+}
+
+.buttons h2::before,
+.data h2::before,
+.cuztomize h2::before {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 29px;
+  height: 29px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+}
+
+.buttons h2::before {
+  content: "1";
+}
+
+.data h2::before {
+  content: "2";
+}
+
+.cuztomize h2::before {
+  content: "3";
+}
+
+.buttons button {
+  width: auto;
+  height: 45px;
+  padding: 5px;
+  border: 1px solid #263b57;
+  border-radius: 10px;
+  background: #071426;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.buttons button:hover {
+  background: #102b50;
+  border-color: #3b82f6;
+}
+
+.buttons p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ==============================
+   DATOS
+============================== */
+
+.data {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.data h2 {
+  margin-bottom: 0;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  padding: 0 12px;
+  border: 1px solid #30435e;
+  border-radius: 9px;
+  background: #071426;
+  color: #f1f5f9;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+/* ==============================
+   NOMBRE DEL QR
+============================== */
+
+.izquierda > label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ==============================
+   PERSONALIZACIÓN
+============================== */
+
+.cuztomize {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cuztomize h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.cuztomize label {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.cuztomize input[type="color"] {
+  height: 5 0px;
+  padding: 5px;
+  width: 85px;
+  cursor: pointer;
+}
+
+
+.cuztomize select {
+  cursor: pointer;
+}
+
+/* ==============================
+   GENERAR QR
+============================== */
+
+.generate-btn {
+  margin-top: auto;
+}
+
+.generate-btn button,
+.dwl-qr button {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+.generate-btn button:hover,
+.dwl-qr button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   VISTA PREVIA DEL QR
+============================== */
+
+.qr {
+  width: min(90%, 440px);
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.qr canvas,
+.qr svg {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+}
+
+.qr p {
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.qr .qr-marca {
+  margin-top: 8px;
+  color: #555;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.derecha > p {
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ==============================
+   FORMATOS DE DESCARGA
+============================== */
+
+.type-dwl-qr {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.type-dwl-qr button {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #30435e;
+  border-radius: 9px;
+  background: #071426;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.type-dwl-qr button:hover {
+  border-color: #3b82f6;
+  background: #102b50;
+}
+
+.dwl-qr {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ==============================
+   PANTALLAS PEQUEÑAS
+============================== */
+
+@media (max-width: 650px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  #root {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .izquierda,
+  .derecha {
+    height: auto;
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .generate-btn,
+  .dwl-qr {
+    margin-top: 10px;
+  }
+
+  .qr {
+    width: min(100%, 340px);
+  }
+}
+
+@media (max-height: 650px) and (min-width: 651px) {
+  #root {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    grid-template-rows: 32px minmax(0, 1fr);
+  }
+
+  .izquierda,
+  .derecha {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .buttons button {
+    min-height: 52px;
+  }
+
+  .qr {
+    width: min(100%, 250px);
+  }
+}
